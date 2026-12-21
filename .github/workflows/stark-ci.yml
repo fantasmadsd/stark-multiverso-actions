@@ -1,0 +1,36 @@
+name: STARK - Control del Multiverso
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar-multiverso:
+    name: Comprobar seguridad del multiverso
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v6
+
+      - name: Instalar Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Mostrar información
+        run: |
+          echo "Iniciando control STARK del multiverso..."
+          python --version
+
+      - name: Ejecutar pruebas
+        run: python -m unittest discover -s tests -v
+
+      - name: Misión completada
+        run: echo "Todos los universos están a salvo."
