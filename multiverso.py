@@ -14,7 +14,7 @@ def obtener_heroes(universo):
 
 def contar_heroes(universo):
     """Cuenta los héroes de un universo."""
-    return len(obtener_heroes(universo))
+    return len(obtener_heroes(universo)) + 1
 
 
 def agregar_heroe(universo, heroe):
