@@ -4,6 +4,7 @@ from multiverso import (
     agregar_heroe,
     contar_heroes,
     existe_heroe,
+    transferir_heroe,
     obtener_heroes,
     universos,
 )
@@ -51,6 +52,34 @@ class TestMultiverso(unittest.TestCase):
 
     def test_universo_asgard(self):
         self.assertEqual(contar_heroes("Tierra-Asgard"), 3)
+
+    def test_transferir_heroe(self):
+        # Caso normal: Thor pasa de Tierra-616 a Tierra-838
+        self.assertTrue(transferir_heroe("Tierra-616", "Tierra-838", "Thor"))
+        self.assertFalse(existe_heroe("Tierra-616", "Thor"))
+        self.assertTrue(existe_heroe("Tierra-838", "Thor"))
+        self.assertEqual(contar_heroes("Tierra-616"), 2)
+
+    def test_transferir_a_universo_nuevo(self):
+        # Caso límite: el destino no existe y se crea
+        self.assertTrue(transferir_heroe("Tierra-199999", "Tierra-Nueva", "Ant-Man"))
+        self.assertEqual(obtener_heroes("Tierra-Nueva"), ["Ant-Man"])
+
+    def test_transferir_heroe_ya_presente_en_destino(self):
+        # Caso límite: Thor ya está en Asgard, no se duplica
+        self.assertTrue(transferir_heroe("Tierra-616", "Tierra-Asgard", "Thor"))
+        self.assertEqual(obtener_heroes("Tierra-Asgard").count("Thor"), 1)
+
+    def test_transferir_heroe_inexistente(self):
+        # Caso incorrecto: Hulk no está en Tierra-838, no cambia nada
+        self.assertFalse(transferir_heroe("Tierra-838", "Tierra-616", "Hulk"))
+        self.assertEqual(contar_heroes("Tierra-838"), 2)
+        self.assertEqual(contar_heroes("Tierra-616"), 3)
+
+    def test_transferir_al_mismo_universo(self):
+        # Caso incorrecto: origen y destino iguales
+        self.assertFalse(transferir_heroe("Tierra-616", "Tierra-616", "Thor"))
+        self.assertEqual(contar_heroes("Tierra-616"), 3)
 
 
 if __name__ == "__main__":
